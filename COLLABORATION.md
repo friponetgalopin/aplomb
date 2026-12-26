@@ -17,6 +17,10 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-26 — Première mise en ligne
+
+- Fait : dépôt passé en public par Gaëtan, premier déploiement réussi sur https://aplomb.ebgn.fr (page d'accueil seule).
+
 ## 2026-12-26 — Pitch validé (Gaëtan)
 
 - Fait : textes visibles passés en anglais (accueil, page d'erreur, messages réseau, langue de la page et du manifeste).

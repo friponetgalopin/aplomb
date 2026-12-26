@@ -10,7 +10,7 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 
 ## Prototype en cours (jusqu'au critère « Fini quand » de PITCH.md)
 
-- [ ] [XS] Passer le dépôt en public, puis lancer le premier déploiement : Actions, deploy, Run workflow (Gaëtan)
+- [x] [XS] Passer le dépôt en public, puis lancer le premier déploiement : Actions, deploy, Run workflow (Gaëtan)
 - [ ] [XS] Lire les Developer Terms de Hevy, surtout ce qu'on a le droit de stocker (Gaëtan)
 - [ ] [XS] Créer l'app « Aplomb, strength curve for Hevy » sur developers.hevy.com : callback `https://aplomb.ebgn.fr/auth/hevy/callback`, scopes `read-workout` et `read-exercise` (Gaëtan)
 - [ ] [XS] Poser `APLOMB_HEVY_CLIENT_ID` et `APLOMB_HEVY_CLIENT_SECRET` dans `/home/aplomb/env` sur le VPS (Eliott)
