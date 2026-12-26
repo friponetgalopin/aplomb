@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}{{ "Introuvable" if code == 404 else "Erreur" }} — {{ config.TITLE }}{% endblock %}
+{% block title %}{{ "Not found" if code == 404 else "Error" }} — {{ config.TITLE }}{% endblock %}
 {% block body %}
 <main class="page center stack-s">
   <p class="muted tabular">{{ code }}</p>
-  <h1>{{ "Rien ici." if code == 404 else "Une erreur est survenue." }}</h1>
-  <p><a href="/">Retour à l'accueil</a></p>
+  <h1>{{ "Nothing here." if code == 404 else "Something went wrong." }}</h1>
+  <p><a href="/">Back to home</a></p>
 </main>
 {% endblock %}

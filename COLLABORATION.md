@@ -17,6 +17,17 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-26 — Pitch validé (Gaëtan)
+
+- Fait : textes visibles passés en anglais (accueil, page d'erreur, messages réseau, langue de la page et du manifeste).
+- Décision : interface en anglais — le concours et le public Hevy sont internationaux — français écarté.
+- Décision : nom affiché chez Hevy « Aplomb, strength curve for Hevy » ; catégorie Data visualization plutôt
+  qu'Insight, critères des deux à comparer avant de candidater.
+- Décision : fini quand le site est en ligne et la candidature déposée ; pas de nombre minimal de testeurs.
+- Décision : première version limitée au pitch ; lien entre ruptures et entraînement, volume contre progression et
+  carte de chaleur reportés (TODO.md, « Pistes long terme »).
+- Fait : le nom `aplomb` est libre sur le VPS (confirmé par Gaëtan).
+
 ## 2026-12-26 — Création
 
 - Projet `aplomb` initialisé depuis friponetgalopin/boilerplate v1.6.2, domaine `aplomb.ebgn.fr`.
@@ -26,6 +37,4 @@ Format d'une entrée :
 - Décision : rafraîchissement des jetons Hevy sous verrou SQLite (`BEGIN IMMEDIATE`) — chaque refresh token ne sert
   qu'une fois et deux instances tournent sur le VPS.
 - Décision : historique Hevy mis en cache dans SQLite — le quota d'appels est partagé entre les projets du VPS.
-- Question ouverte : langue de l'interface (français, anglais ou les deux), les juges et le public Hevy étant
-  internationaux — à trancher par Gaëtan avant l'écran de référence.
 - Question ouverte : ce que les Developer Terms de Hevy autorisent à stocker — à vérifier avant d'écrire le cache.

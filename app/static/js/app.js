@@ -19,8 +19,8 @@ document.addEventListener("alpine:init", () => {
 
 // Erreurs HTMX → toast (le serveur renvoie un texte court pour les requêtes HTMX en erreur).
 const toast = (message) => window.dispatchEvent(new CustomEvent("toast", { detail: message }));
-document.addEventListener("htmx:responseError", (e) => toast(e.detail.xhr.responseText || "Erreur"));
-document.addEventListener("htmx:sendError", () => toast("Connexion impossible"));
+document.addEventListener("htmx:responseError", (e) => toast(e.detail.xhr.responseText || "Something went wrong"));
+document.addEventListener("htmx:sendError", () => toast("Can't connect. Check your network and try again."));
 
 // PWA : service worker (HTTPS ou localhost uniquement).
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {

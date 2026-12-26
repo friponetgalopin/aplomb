@@ -1,8 +1,7 @@
 # PITCH — Aplomb
 
 <!-- Une page, écrite par la personne qui porte le projet. Claude ne la modifie pas sans le demander.
-     Première version reprise du bilan du 26 décembre 2026 ; « Problème » et « Fini quand » sont proposés par Claude
-     et restent à valider par Gaëtan. -->
+     Validée par Gaëtan le 26 décembre 2026. -->
 
 ## Auteur
 
@@ -33,8 +32,7 @@ statisticien et partage ses records. Les juges du concours testent avec leur pro
 
 ## Fini quand
 
-La candidature est déposée avant le 16 janvier 2027 (lien, dépôt, trois captures), après la revue d'intégration de Hevy,
-et au moins 3 personnes autres que Gaëtan ont vu leur courbe avec leur propre compte.
+Aplomb est en ligne et la candidature est déposée avant le 16 janvier 2027.
 
 ## Hors scope
 

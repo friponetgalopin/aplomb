@@ -24,7 +24,7 @@ def test_statique_versionne_immuable(client):
 
 def test_introuvable(client):
     r = client.get("/nulle-part")
-    assert r.status_code == 404 and "Rien ici" in r.text
+    assert r.status_code == 404 and "Nothing here" in r.text
 
 
 def test_introuvable_htmx(client):
