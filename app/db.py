@@ -11,6 +11,12 @@ CREATE TABLE IF NOT EXISTS settings (
     key   TEXT PRIMARY KEY,
     value TEXT NOT NULL
 );
+-- Jeton d'accès Hevy, le temps de lire l'historique une fois : effacé dès que le récit est construit.
+CREATE TABLE IF NOT EXISTS visit (
+    id         TEXT PRIMARY KEY,  -- empreinte du cookie, jamais le cookie
+    token      TEXT NOT NULL,
+    expires_at INTEGER NOT NULL
+);
 """
 
 

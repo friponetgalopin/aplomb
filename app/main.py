@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import config, db
-from app.routes import public
+from app.routes import data, public
 from app.web import STATIC, is_htmx, render
 
 # Tout est servi par l'application elle-même : aucun CDN, aucun script ni style inline.
@@ -41,6 +41,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 app.include_router(public.router)
+app.include_router(data.router)
 
 
 @app.middleware("http")
@@ -55,14 +56,16 @@ async def headers(request: Request, call_next):
         h["Strict-Transport-Security"] = "max-age=31536000"
     if not config.PUBLIC:
         h["X-Robots-Tag"] = "noindex, nofollow"
-    if request.url.path.startswith("/static/") and "v=" in request.url.query:
-        h["Cache-Control"] = "public, max-age=31536000, immutable"
+    if request.url.path.startswith("/static/"):
+        # sans empreinte (modules JS qui s'importent entre eux) : toujours revalidé, jamais deux versions mélangées
+        fixed = "v=" in request.url.query
+        h["Cache-Control"] = "public, max-age=31536000, immutable" if fixed else "no-cache"
     return response
 
 
 @app.exception_handler(StarletteHTTPException)
 async def http_error(request: Request, exc: HTTPException):
-    if request.url.path.startswith("/api/"):
+    if request.url.path.startswith("/api/"):  # la page affiche ce texte tel quel
         return JSONResponse({"detail": exc.detail}, status_code=exc.status_code)
     if is_htmx(request):  # app.js affiche un toast à partir de ce texte
         return PlainTextResponse(str(exc.detail), status_code=exc.status_code)
@@ -74,6 +77,8 @@ async def crash(request: Request, exc: Exception):  # jamais de trace affichée 
     import logging
 
     logging.getLogger("app").exception("Erreur non gérée sur %s", request.url.path)
+    if request.url.path.startswith("/api/"):
+        return JSONResponse({"detail": "Something went wrong on our side. Try again in a minute."}, status_code=500)
     if is_htmx(request):
         return PlainTextResponse("Something went wrong.", status_code=500)
     return render(request, "erreur.html", status_code=500, code=500)
@@ -112,8 +117,8 @@ def manifest():
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
-        "background_color": "#fbfbf9",
-        "theme_color": "#fbfbf9",
+        "background_color": "#131313",
+        "theme_color": "#131313",
         "icons": icons,
     }
     return JSONResponse(data, media_type="application/manifest+json")
