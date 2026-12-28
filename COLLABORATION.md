@@ -17,6 +17,25 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-28 — Le récit, première version complète (branche `recit`)
+
+- Fait : accueil avec la courbe de Sam, récit à dérouler, lecture de la courbe au doigt, changement d'exercice, kg ou
+  lb, image et vidéo au format story, import d'un fichier Hevy, page « How it works ». Table `visit`, routes
+  `/auth/hevy`, `/api/hevy`, `/api/file`, `/api/example`, `/example`, `/story`, `/about`.
+- Décision (Gaëtan) : une seule courbe du début à la fin, pas de graphiques en plus — le public n'est pas statisticien —
+  frontière, tendances multiples et familles d'exercices écartées. Projection et alerte de plateau sorties.
+- Décision (Gaëtan) : aucune séance gardée sur le serveur — remplace le cache SQLite prévu le 26. Le jeton d'accès
+  reste une heure au plus, sous l'empreinte du cookie, et part dès la lecture finie. Le jeton de rafraîchissement
+  n'est pas gardé, donc plus besoin de verrou.
+- Décision à valider par Gaëtan : copie du récit dans le navigateur pendant 30 jours ; scope `read-workout` seul ;
+  couleurs des disques, Barlow et Big Shoulders à la place d'Inter ; chiffres masquables au partage ; vidéo.
+- Décision : la scène est un canvas en modules JS natifs (`app/static/js/scene/`), le même dessin sert à la page et aux
+  images. Modules servis en `no-cache` : ils s'importent entre eux sans empreinte. `httpx` passe en dépendance de prod.
+- Limite connue : sur des historiques simulés qui progressent de 15 % par an sans pause, 42 sur 100 montrent quand
+  même une période « plus lente ». Le texte parle donc de ralentissement, jamais de plateau.
+- Question ouverte : le vrai Hevy n'a pas encore été essayé, l'app n'est pas créée (Gaëtan).
+- À suivre : → TODO.md
+
 ## 2026-12-26 — Première mise en ligne
 
 - Fait : dépôt passé en public par Gaëtan, premier déploiement réussi sur https://aplomb.ebgn.fr (page d'accueil seule).

@@ -11,15 +11,15 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 ## Prototype en cours (jusqu'au critère « Fini quand » de PITCH.md)
 
 - [x] [XS] Passer le dépôt en public, puis lancer le premier déploiement : Actions, deploy, Run workflow (Gaëtan)
-- [ ] [XS] Lire les Developer Terms de Hevy, surtout ce qu'on a le droit de stocker (Gaëtan)
-- [ ] [XS] Créer l'app « Aplomb, strength curve for Hevy » sur developers.hevy.com : callback `https://aplomb.ebgn.fr/auth/hevy/callback`, scopes `read-workout` et `read-exercise` (Gaëtan)
+- [ ] [XS] Trancher les décisions listées dans la demande de fusion de la branche `recit` (Gaëtan)
+- [ ] [XS] Lire les Developer Terms de Hevy : partage d'images, copie dans le navigateur, compte Pro (Gaëtan)
+- [ ] [XS] Créer l'app « Aplomb, strength curve for Hevy » sur developers.hevy.com : callback `https://aplomb.ebgn.fr/auth/hevy/callback`, scope `read-workout` ; elle ne se modifierait plus ensuite, relire avant de valider (Gaëtan)
 - [ ] [XS] Poser `APLOMB_HEVY_CLIENT_ID` et `APLOMB_HEVY_CLIENT_SECRET` dans `/home/aplomb/env` sur le VPS (Eliott)
-- [ ] [M] Prototyper l'analyse sur un export Hevy : tendance, zone probable, ruptures datées, projection à 8 semaines
-- [ ] [M] Écrire `app/hevy.py` : connexion OAuth, session, rafraîchissement des jetons sous verrou SQLite
-- [ ] [M] Mettre l'historique en cache dans SQLite — 1 000 requêtes / 5 min par IP, partagées avec les autres projets du VPS
-- [ ] [S] Plan de design (couleurs, polices, mise en page), icône et écran de référence
-- [ ] [M] Construire l'écran de la courbe — dates en anglais, `date_fr` ne convient pas
-- [ ] [S] Soigner les comptes peu remplis (moins de 10 séances, aucun grand mouvement) et le refus d'accès
+- [x] [M] Moteur : niveau, chapitres, phrases (`app/courbe/`)
+- [x] [M] Connexion Hevy et lecture en flux, sans historique gardé (`app/hevy.py`)
+- [x] [M] Récit, lecture au doigt, image et vidéo à partager (`app/static/js/scene/`)
+- [ ] [S] Essayer la connexion avec le vrai Hevy : testée seulement contre `tests/faux_hevy.py`
+- [ ] [S] Essayer partage et vidéo sur un vrai iPhone et un vrai Android
 - [ ] [S] Tester avec quelques potes — 10 comptes Hevy au maximum avant la revue
 - [ ] [XS] Demander tôt la revue d'intégration sur le portail Hevy, délai inconnu (Gaëtan)
 - [ ] [XS] Comparer les critères de Data visualization et d'Insight avant de candidater
