@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% set mine = source == "mine" %}
+{% block title %}{{ "Your curve" if mine else "Sam's curve" }}, Aplomb{% endblock %}
+{% block vendor %}<script type="module" src="{{ static('js/scene/main.js') }}"></script>{% endblock %}
+{% block body %}
+<main id="story" class="stage" data-source="{{ source }}">
+  <div id="scroller" class="scroller" tabindex="0" aria-label="Story, one screen at a time"></div>
+  <canvas id="scene" role="img" aria-label="The line of this lift over time. The text above tells what happens to it."></canvas>
+  <header class="stage-bar">
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <div class="cluster spread">
+      <a class="brand" href="/">Aplomb</a>
+      {% if not mine %}<p class="small strong">Sam is made up</p>{% endif %}
+      <button id="skip" class="btn btn-quiet" type="button">Skip to the curve</button>
+    </div>
+  </header>
+
+  <section id="waiting" class="panel" role="status">
+    <h2>{{ "Reading your sessions" if mine else "One second" }}</h2>
+    <p id="waiting-text"></p>
+  </section>
+  <section id="trouble" class="panel" tabindex="-1" hidden>
+    <h2 id="trouble-title"></h2>
+    <p id="trouble-text"></p>
+    <div class="row">
+      {% if mine and hevy %}<a class="btn btn-light" href="/auth/hevy">Connect with Hevy</a>{% endif %}
+      <a id="trouble-example" class="btn" href="/example">See Sam's story</a>
+      <a class="btn" href="/">Home</a>
+    </div>
+  </section>
+
+  <div id="texts" class="texts" aria-live="polite"></div>
+  <section id="end" class="beat" hidden>
+    <h2 id="end-title"></h2>
+    <p id="end-text"></p>
+    <p id="end-more"></p>
+    <div class="row">
+      <label class="grow"><span class="visually-hidden">Lift</span><select id="lifts"></select></label>
+      <div class="pair" role="group" aria-label="Unit">
+        <button type="button" data-unit="kg">kg</button><button type="button" data-unit="lb">lb</button>
+      </div>
+    </div>
+  </section>
+
+  <button id="next" class="btn btn-light next" type="button">Next</button>
+  <footer class="stage-foot">
+    <button id="share" class="btn btn-dark grow" type="button">Share</button>
+    <button id="replay" class="btn btn-ink" type="button">Tell the story</button>
+    <button id="menu" class="btn btn-ink" type="button">More</button>
+  </footer>
+</main>
+
+<dialog id="share-dialog" class="sheet" aria-label="Share">
+  <canvas data-share="canvas" role="img"></canvas>
+  <div class="sheet-side stack-m">
+    <div data-share="kinds" class="pair" role="group" aria-label="Which picture"></div>
+    <label class="check"><input data-share="secret" type="checkbox"> Hide the weights</label>
+    <p data-share="hint" class="small" role="status"></p>
+    <div class="row">
+      <button data-share="send" class="btn btn-dark grow" type="button" disabled>Share picture</button>
+      <button data-share="video" class="btn btn-ink" type="button" hidden>Make a video</button>
+      <button data-close class="btn btn-ink" type="button">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="menu-dialog" class="sheet sheet-small" aria-label="More">
+  <div class="sheet-side stack-s">
+    {% if mine and hevy %}<a class="btn btn-ink" href="/auth/hevy">Update from Hevy</a>{% endif %}
+    {% if not mine and hevy %}<a class="btn btn-dark" href="/auth/hevy">Connect my Hevy</a>{% endif %}
+    {% if not hevy %}<a class="btn btn-ink" href="/">Use my Hevy file</a>{% endif %}
+    <a class="btn btn-ink" href="/about">How it works</a>
+    {% if mine %}<button id="forget" class="btn btn-ink" type="button">Erase my curve from this device</button>{% endif %}
+    <button data-close class="btn btn-ink" type="button">Close</button>
+  </div>
+</dialog>
+{% endblock %}

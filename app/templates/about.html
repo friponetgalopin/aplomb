@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}How Aplomb works{% endblock %}
+{% block body %}
+<main class="page prose stack-l">
+  <header class="cluster spread"><a class="brand" href="/">Aplomb</a></header>
+  <h1>How it works</h1>
+  <section class="stack-s">
+    <h2>What the line shows</h2>
+    <p>Your usual strength on one lift, written as the most you could probably lift once. It isn't your best day, and it isn't your last session.</p>
+    <p>For each session we take your best set of 1 to 15 reps and work out what it's worth for a single rep. 80 kg for 12 reps and 115 kg for 1 come out about even, so they sit at the same height.</p>
+    <p>The line then follows those sessions without jumping at each one. A light day barely moves it. If you come in lighter three times in a row, it starts to go down.</p>
+  </section>
+  <section class="stack-s">
+    <h2>What it can't tell you</h2>
+    <ul>
+      <li>It's an estimate. The curve says how much to give or take, and that margin is wider when you train a lift less often.</li>
+      <li>It doesn't know why. A flat stretch can be a cut, a holiday, or a busy month.</li>
+      <li>A slow, steady climb can look flat for a few months.</li>
+      <li>Warm-ups, sets over 15 reps, assisted lifts and bodyweight lifts with added weight are left out.</li>
+    </ul>
+  </section>
+  <section class="stack-s">
+    <h2>What we read, and what we keep</h2>
+    <p>From Hevy we read your workouts, and use only the date, the lift, the weight and the reps. Titles, notes and photos are ignored. We never write anything to your Hevy account.</p>
+    <p>Your sessions pass through our server's memory while your line is drawn. They are never saved there. The key Hevy gives us is deleted as soon as your line is ready, and after an hour at most.</p>
+    <p>A copy of your curve stays in this browser for 30 days so you can come back to it. Erase it from the curve, under More. Pictures are made on your device and go only where you send them. No ads, no trackers.</p>
+    <p>To cut the link completely, disconnect Aplomb in your Hevy settings.</p>
+  </section>
+  <section class="stack-s">
+    <h2>Who makes this</h2>
+    <p>Aplomb is an independent project, not made or endorsed by Hevy. The code is open: <a href="https://github.com/friponetgalopin/aplomb">github.com/friponetgalopin/aplomb</a>.</p>
+  </section>
+  <p><a class="btn btn-dark" href="/example">See Sam's story</a></p>
+</main>
+{% endblock %}

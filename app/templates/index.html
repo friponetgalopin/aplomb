@@ -1,12 +1,38 @@
 {% extends "base.html" %}
+{% block title %}Aplomb: your strength, in one line{% endblock %}
+{% block description %}Heavy days, long sets, off days. Aplomb turns your Hevy log into one line: how strong you really are, and how you got there.{% endblock %}
+{% block vendor %}<script type="module" src="{{ static('js/scene/home.js') }}"></script>{% endblock %}
 {% block body %}
-<main class="page stack-l">
-  <header class="cluster spread">
-    <p class="strong">{{ config.TITLE }}</p>
-  </header>
-  <section class="stack-s">
-    <h1>{{ config.TITLE }}</h1>
-    <p class="muted">Your real strength progress, from your Hevy history.</p>
+<main>
+  <section class="hero">
+    <canvas id="demo" class="hero-scene" role="img" aria-label="Sam's bench press: seventy scattered sessions settle into one rising line"></canvas>
+    <div class="hero-text stack-m">
+      <p class="brand">Aplomb</p>
+      <h1>One line for how strong you are</h1>
+      <p class="lead">Heavy singles one day, sets of twelve the next. Aplomb puts every session on the same scale and tells you the story of your lift.</p>
+      {% if problem %}<p class="notice" role="alert">{{ problem }}</p>{% endif %}
+      <div class="row">
+        <a class="btn btn-light" id="resume" href="/story" hidden>Back to my curve</a>
+        {% if hevy %}<a class="btn btn-light" href="/auth/hevy">Connect with Hevy</a>{% endif %}
+        <a class="btn{% if not hevy %} btn-light{% endif %}" href="/example">See Sam's story</a>
+      </div>
+    </div>
+  </section>
+  <section class="page stack-l">
+    <div class="grid-auto">
+      <div class="stack-s">
+        <h2>Use a file instead</h2>
+        <p>In Hevy, open Settings, then Export &amp; Import Data, then Export Workouts. Pick the file here.</p>
+        <label class="btn file"><input id="file" type="file" accept=".csv,text/csv">Choose my Hevy file</label>
+        <p id="file-status" role="status"></p>
+      </div>
+      <div class="stack-s">
+        <h2>Your sessions stay yours</h2>
+        <p>We read them once to draw your line, then the server forgets them. The only copy is in this browser, for 30 days, and you can erase it anytime.</p>
+        <p><a href="/about">How it works, and what we read</a></p>
+      </div>
+    </div>
+    <p class="muted small">Sam is made up. Aplomb is an independent project, not made by Hevy.</p>
   </section>
 </main>
 {% endblock %}

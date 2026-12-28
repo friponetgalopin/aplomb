@@ -24,3 +24,9 @@ BASE_URL = env("BASE_URL", f"http://localhost:{PORT}")
 SECURE = BASE_URL.startswith("https://")  # cookies Secure + HSTS seulement en HTTPS
 TZ = ZoneInfo(env("TZ", "Europe/Paris"))
 PUBLIC = env("PUBLIC", "1") == "1"  # 0 = interne : robots Disallow + X-Robots-Tag noindex
+
+# Connexion Hevy. Sans identifiant d'application, le bouton de connexion n'apparaît pas (exemple et fichier seulement).
+HEVY_CLIENT_ID = env("HEVY_CLIENT_ID")
+HEVY_CLIENT_SECRET = env("HEVY_CLIENT_SECRET")
+HEVY_SITE = env("HEVY_SITE", "https://hevy.com")  # remplacés par un faux Hevy dans les tests
+HEVY_API = env("HEVY_API", "https://api.hevyapp.com")

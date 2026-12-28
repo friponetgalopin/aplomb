@@ -38,3 +38,10 @@ Lire dans cet ordre :
 
 Le code : `app/main.py` (application, en-têtes, santé), `app/routes/` (les pages et fragments HTMX),
 `app/db.py` (SQLite, migrations), `app/templates/`, `app/static/`, `tests/`.
+
+Le cœur : `app/courbe/` transforme des séances en courbe (`level.py`), la découpe en périodes (`chapters.py`) et
+écrit les écrans (`story.py`). `app/hevy.py` lit Hevy. `app/static/js/scene/` dessine tout : la page, l'accueil et les
+images à partager passent par la même fonction, `paint()`.
+
+Pour essayer la connexion sans app Hevy, lancer le faux Hevy des tests : mode d'emploi en tête de
+`tests/faux_hevy.py`.
