@@ -5,31 +5,56 @@
 @layer reset, tokens, base, layout, components, utilities;
 
 @font-face {
-  font-family: "Inter";
-  src: url("../fonts/inter.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Barlow";
+  src: url("../fonts/barlow-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("../fonts/barlow-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("../fonts/barlow-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("../fonts/big-shoulders-800.woff2") format("woff2");
+  font-weight: 800;
   font-display: swap;
 }
 
 @layer tokens {
   :root {
     color-scheme: light;
-    --color-ink: #121212;
-    --color-mute: #77776f;
-    --color-line: #e3e2dc;
-    --color-paper: #fbfbf9;
+    --color-ink: #131313;
+    --color-mute: #5c5c56;
+    --color-line: #d9d8d0;
+    --color-paper: #f6f4ee;
     --color-surface: #ffffff;
-    --color-accent: #a3142e;
+    --color-white: #ffffff;
+    /* les aplats de la scène : couleurs des disques de musculation */
+    --color-red: #d3202b;
+    --color-blue: #1a44c8;
+    --color-yellow: #ffcf0d;
+    --color-green: #0b7f49;
+    --color-accent: #1a44c8;
     --color-danger: #b3261e;
-    --color-ok: #1f7a4d;
+    --color-ok: #0b7f49;
 
-    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     --step--1: 0.8125rem;   /* 13px */
     --step-0: 1rem;          /* 16px : jamais moins sur un champ (zoom iOS) */
     --step-1: 1.25rem;
     --step-2: 1.75rem;
-    --step-3: 2.5rem;
+    --step-3: 2.875rem;
 
     --space-1: 0.25rem;
     --space-2: 0.5rem;
@@ -38,7 +63,7 @@
     --space-5: 2.5rem;
     --space-6: 4rem;
 
-    --radius: 0;
+    --radius: 6px;
     --tap: 44px;             /* cible tactile minimale */
     --page: 72rem;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -49,7 +74,7 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   img, svg, video { display: block; max-width: 100%; }
   input, button, textarea, select { font: inherit; color: inherit; }
-  [x-cloak] { display: none !important; }
+  [hidden], [x-cloak] { display: none !important; }
 }
 
 @layer base {
@@ -58,12 +83,13 @@
     min-height: 100svh;
     background: var(--color-paper);
     color: var(--color-ink);
-    font: var(--step-0) / 1.55 var(--font-sans);
+    font: 500 1.0625rem / 1.45 var(--font-sans);
     -webkit-font-smoothing: antialiased;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
-  h1 { font-size: var(--step-3); line-height: 1.05; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; }
-  h2 { font-size: var(--step-2); line-height: 1.15; font-weight: 600; }
+  h1, h2 { font-family: var(--font-display); font-weight: 800; line-height: 0.98; text-wrap: balance; }
+  h1 { font-size: var(--step-3); }
+  h2 { font-size: var(--step-2); }
   h3 { font-size: var(--step-1); font-weight: 600; }
   a { color: var(--color-accent); text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
@@ -84,12 +110,17 @@
 @layer components {
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
-    min-height: var(--tap); padding-inline: var(--space-4); border: 1px solid var(--color-ink);
+    min-height: var(--tap); padding-inline: var(--space-4); border: 2px solid currentColor;
     border-radius: var(--radius); background: none; cursor: pointer;
+    color: inherit; font-weight: 600; text-decoration: none; touch-action: manipulation;
     transition: background 0.2s var(--ease), color 0.2s var(--ease);
   }
   .btn-primary { background: var(--color-ink); color: var(--color-paper); }
-  .btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-paper); }
+  .btn-dark { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); }
+  .btn-light { background: var(--color-white); border-color: var(--color-white); color: var(--color-ink); }
+  .btn-ink { border-color: var(--color-ink); color: var(--color-ink); }
+  .btn-quiet { border-color: transparent; padding-inline: 0; text-decoration: underline; text-underline-offset: 4px; }
+  @media (hover: hover) { .btn:hover:not(:disabled) { opacity: 0.85; } }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
   .field { display: grid; gap: var(--space-1); }

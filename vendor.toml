@@ -18,16 +18,44 @@ sha256 = "b15aa0c44fef72a1caa3e796c76d57055399b04bd7b50003ed3aa1bfd9937f2b"
 extract = "package/dist/cdn.min.js"
 to = "app/static/vendor/alpine-csp.min.js"
 
-[inter]
-version = "5.3.0"
-url = "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.0.tgz"
-sha256 = "d26710dd38e7217484a1d47ee76c024977ec550548876f26d06ed1844af09a14"
-extract = "package/files/inter-latin-wght-normal.woff2"
-to = "app/static/fonts/inter.woff2"
+[barlow-500]
+version = "6.0.1"
+url = "https://registry.npmjs.org/@fontsource/barlow/-/barlow-6.0.1.tgz"
+sha256 = "156e15a250a8931f1fdbbc3003cbc0fcaf28115b55a1907b2eba18f32c739406"
+extract = "package/files/barlow-latin-500-normal.woff2"
+to = "app/static/fonts/barlow-500.woff2"
 
-[inter-licence]
-version = "5.3.0"
-url = "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.0.tgz"
-sha256 = "d26710dd38e7217484a1d47ee76c024977ec550548876f26d06ed1844af09a14"
+[barlow-600]
+version = "6.0.1"
+url = "https://registry.npmjs.org/@fontsource/barlow/-/barlow-6.0.1.tgz"
+sha256 = "156e15a250a8931f1fdbbc3003cbc0fcaf28115b55a1907b2eba18f32c739406"
+extract = "package/files/barlow-latin-600-normal.woff2"
+to = "app/static/fonts/barlow-600.woff2"
+
+[barlow-700]
+version = "6.0.1"
+url = "https://registry.npmjs.org/@fontsource/barlow/-/barlow-6.0.1.tgz"
+sha256 = "156e15a250a8931f1fdbbc3003cbc0fcaf28115b55a1907b2eba18f32c739406"
+extract = "package/files/barlow-latin-700-normal.woff2"
+to = "app/static/fonts/barlow-700.woff2"
+
+[barlow-licence]
+version = "6.0.1"
+url = "https://registry.npmjs.org/@fontsource/barlow/-/barlow-6.0.1.tgz"
+sha256 = "156e15a250a8931f1fdbbc3003cbc0fcaf28115b55a1907b2eba18f32c739406"
 extract = "package/LICENSE"
-to = "app/static/fonts/OFL.txt"
+to = "app/static/fonts/OFL-barlow.txt"
+
+[big-shoulders-800]
+version = "6.0.1"
+url = "https://registry.npmjs.org/@fontsource/big-shoulders-display/-/big-shoulders-display-6.0.1.tgz"
+sha256 = "dbed7998a65af2154c0439b8e31b2e647f77289d4dda3214c6b6d5a9e9e294cd"
+extract = "package/files/big-shoulders-display-latin-800-normal.woff2"
+to = "app/static/fonts/big-shoulders-800.woff2"
+
+[big-shoulders-licence]
+version = "6.0.1"
+url = "https://registry.npmjs.org/@fontsource/big-shoulders-display/-/big-shoulders-display-6.0.1.tgz"
+sha256 = "dbed7998a65af2154c0439b8e31b2e647f77289d4dda3214c6b6d5a9e9e294cd"
+extract = "package/LICENSE"
+to = "app/static/fonts/OFL-big-shoulders.txt"
